@@ -1,0 +1,49 @@
+/*
+ * Copyright (C) 2022 - All Rights Reserved by
+ * EmbedFire LubanCat
+ */
+/dts-v1/;
+/plugin/;
+
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+#include <dt-bindings/clock/rk3568-cru.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+/* 
+ * ST7789 LCD 设备树配置（SPI1接口）
+ * 适用于支持SPI1控制器的平台（如RK3576）
+ */
+/ {
+	fragment@0 {
+		target = <&spi1>;
+		__overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+			#size-cells = <0>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&spi1m0_csn0 &spi1m0_csn1 &spi1m0_pins>;
+            max-freq = <40000000>; // SPI最大时钟频率（ST7789支持最高40MHz）
+            num-cs = <1>; // 片选数量
+
+            /* ST7789 LCD 设备节点 */
+            st7789@0 {
+                compatible = "sitronix,st7789"; // 需与驱动中的of_match_table匹配
+                reg = <0>; // SPI片选号（对应SPI1的CS0）
+                spi-max-frequency = <40000000>; // 设备支持的最大SPI频率
+                spi-cpol = <1>; // 时钟极性（SPI_MODE_0）
+                spi-cpha = <1>; // 时钟相位（SPI_MODE_0）
+
+                // DC引脚（数据/命令切换）- 请修改为实际使用的GPIO
+                dc-gpios = <&gpio0 RK_PC5 GPIO_ACTIVE_HIGH>; // GPIO_ACTIVE_HIGH = 0
+                // 复位引脚（可选，若硬件连接了复位引脚则配置）
+                reset-gpios = <&gpio0 RK_PC6 GPIO_ACTIVE_HIGH>; // GPIO_ACTIVE_HIGH = 0
+
+                // 显示屏参数（可选，用于向驱动传递硬件信息）
+                display-width = <240>;
+                display-height = <240>;
+                rotation = <0>; // 初始旋转角度（0/90/180/270）
+            };
+        };
+    };
+};

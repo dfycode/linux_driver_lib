@@ -1,0 +1,32 @@
+{
+    "configurations": [
+        {
+            "name": "RK3576",
+            "includePath": [
+                "/linux/rk3576/sdk/kernel-6.1/include/**",
+                "/linux/rk3576/sdk/kernel-6.1/include/linux",
+                "/linux/rk3576/sdk/kernel-6.1/arch/arm64/include",
+                "/linux/rk3576/sdk/kernel-6.1/arch/arm64/include/generated",
+                "/linux/rk3576/sdk/kernel-6.1/drivers/staging/fbtft"
+            ],
+            "defines": [
+                "CONFIG_ARM64",
+                "CONFIG_ROCKCHIP",
+                "CONFIG_MACH_RK3576",
+                "__KERNEL__",
+                "MODULE"
+            ],
+            "compilerPath": "/usr/bin/aarch64-linux-gnu-gcc",
+            "cStandard": "c17",
+            "cppStandard": "c++14",
+            // 适配ARM64架构的智能提示模式
+            // "intelliSenseMode": "linux-arm64",  // 修正为正确值
+            // 强制使用指定编译器的标准库
+            "compilerArgs": [
+                "-march=armv8-a",
+                "-mtune=cortex-a76.cortex-a55"
+            ]
+        }
+    ],
+    "version": 4
+}
